@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four Schmucks Film Ratings — Independent Cinematic Credit Ratings</title>
+  <meta name="description" content="An independent ratings agency covering motion pictures. Letter grades, rewatch liquidity, quotability scores and one analyst's verbatim verdict on every title in the book.">
+  <link rel="canonical" href="https://movies.fourschmucks.com/">
+  <meta name="theme-color" content="#08090d">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="Four Schmucks Film Ratings — Independent Cinematic Credit Ratings">
+  <meta property="og:description" content="Credit ratings for motion pictures. Coverage universe: whatever we have watched.">
+  <meta property="og:image" content="https://www.fourschmucks.com/images/card-movies.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://movies.fourschmucks.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Four Schmucks Film Ratings — Independent Cinematic Credit Ratings">
+  <meta name="twitter:description" content="Credit ratings for motion pictures. Coverage universe: whatever we have watched.">
+  <meta name="twitter:image" content="https://www.fourschmucks.com/images/card-movies.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;500;600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <!-- Scroll-reveal is gated on this class, so content stays visible if site.js never runs. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      /* Teal and orange, which is the colour grade of roughly every film in the book. */
+      --accent: #14b8a6;
+      --accent-2: #fb923c;
+      --glow: rgba(20,184,166,.32);
+      --surface-tint: rgba(20,184,166,.06);
+      --font-display: 'Oswald', 'Archivo Narrow', system-ui, sans-serif;
+      --hero-img: url('/images/hero-movies.webp');
+    }
+    /* Oswald is a condensed face and runs narrow and tight at display sizes — it
+       needs the tracking opened back up or the hero reads as a poster credit. */
+    .hero h1 { letter-spacing: .01em; font-weight: 600; }
+    .section-head h2 { font-weight: 500; }
+
+    /* ── bespoke: the coverage table ─────────────────────────────────────────
+       Rendered from assets/films.js. Everything here is presentation only —
+       adding a review never touches this stylesheet. */
+
+        .dist-wrap { max-width: 620px; margin: 0 auto 2.75rem; }
+    .dist-label { text-align: center; margin-bottom: .7rem;
+                  font-family: var(--font-display); font-size: .68rem;
+                  letter-spacing: .18em; text-transform: uppercase; color: var(--text-faint); }
+    .dist { display: flex; gap: 2px; height: 10px; margin-bottom: .85rem; }
+    .dist-seg { min-width: 5px; border-radius: 2px; }
+    .dist-key { list-style: none; display: flex; flex-wrap: wrap;
+                justify-content: center; gap: .3rem 1.15rem; font-size: .75rem; }
+    .dist-key li { display: flex; align-items: center; gap: .4rem; }
+    .dist-dot { width: 8px; height: 8px; border-radius: 2px; }
+    .dist-grade { font-family: var(--font-display); letter-spacing: .1em; color: var(--text-dim); }
+    .dist-count { color: var(--text-faint); font-variant-numeric: tabular-nums; }
+
+    /* A ramp with a distinct step per grade — adjacent bands sit against each other
+       in the bar, so two grades sharing a colour read as one segment. */
+    .dist-seg[data-grade="AAA"], .dist-dot[data-grade="AAA"] { background: var(--accent); }
+    .dist-seg[data-grade="AA"],  .dist-dot[data-grade="AA"]  { background: color-mix(in srgb, var(--accent) 72%, #08090d); }
+    .dist-seg[data-grade="A"],   .dist-dot[data-grade="A"]   { background: color-mix(in srgb, var(--accent) 50%, #08090d); }
+    .dist-seg[data-grade="BBB"], .dist-dot[data-grade="BBB"] { background: color-mix(in srgb, var(--accent) 32%, #08090d); }
+    .dist-seg[data-grade="BB"],  .dist-dot[data-grade="BB"]  { background: var(--accent-2); }
+    .dist-seg[data-grade="B"],   .dist-dot[data-grade="B"]   { background: color-mix(in srgb, var(--accent-2) 60%, #08090d); }
+    .dist-seg[data-grade="C"],   .dist-dot[data-grade="C"]   { background: #f87171; }
+    .dist-seg[data-grade="WD"],  .dist-dot[data-grade="WD"]  { background: var(--text-faint); }
+    .dist-seg[data-grade="NR"],  .dist-dot[data-grade="NR"]  { background: color-mix(in srgb, var(--text-faint) 55%, #08090d); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: .5rem;
+                  justify-content: center; margin-bottom: 1.6rem; }
+    .filter-chip {
+      font: inherit; font-size: .78rem; letter-spacing: .04em;
+      padding: .38rem .85rem; border-radius: 999px;
+      border: 1px solid var(--line); background: transparent;
+      color: var(--text-dim); cursor: pointer;
+      transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+    }
+    .filter-chip:hover { color: var(--text); border-color: var(--accent); }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--accent); border-color: var(--accent);
+      color: #08090d; font-weight: 600;
+    }
+
+    .coverage-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.coverage { width: 100%; border-collapse: collapse; font-size: .93rem; }
+    .coverage th {
+      text-align: left; white-space: nowrap; padding: .6rem .75rem;
+      font-family: var(--font-display); font-weight: 500;
+      font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--text-faint); border-bottom: 1px solid var(--line);
+    }
+    .sort-btn {
+      font: inherit; letter-spacing: inherit; text-transform: inherit;
+      background: none; border: 0; padding: 0; color: inherit; cursor: pointer;
+    }
+    .sort-btn:hover { color: var(--text); }
+    .coverage th[aria-sort="ascending"] .sort-btn::after  { content: ' ▲'; font-size: .68em; color: var(--accent); }
+    .coverage th[aria-sort="descending"] .sort-btn::after { content: ' ▼'; font-size: .68em; color: var(--accent); }
+
+    .coverage td { padding: .68rem .75rem; vertical-align: baseline;
+                   border-bottom: 1px solid rgba(255,255,255,.05); }
+    .coverage tbody tr { transition: background .18s var(--ease); }
+    .coverage tbody tr:hover { background: var(--surface-tint); }
+    .c-rank { width: 3.5rem; font-family: var(--font-display); font-size: 1.05rem;
+              color: var(--text-faint); font-variant-numeric: tabular-nums; }
+    .film-title { font-weight: 600; }
+    .film-flag {
+      display: inline-block; margin-left: .55rem; padding: .08rem .4rem;
+      font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent-2); border-radius: 3px;
+      border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
+    }
+    .c-year { color: var(--text-faint); font-variant-numeric: tabular-nums; }
+    .c-note { color: var(--text-dim); font-style: italic; }
+    .c-rewatch, .c-quotable { color: var(--text-dim); font-size: .85rem; }
+    tr.pending .c-note { font-style: normal; color: var(--text-faint); }
+    tr.quarantined { opacity: .72; }
+
+    .grade {
+      display: inline-block; min-width: 3.2rem; text-align: center;
+      padding: .18rem .45rem; border-radius: 3px; border: 1px solid;
+      font-family: var(--font-display); font-size: .74rem; letter-spacing: .1em;
+    }
+    .grade[data-grade="AAA"], .grade[data-grade="AA"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .grade[data-grade="A"], .grade[data-grade="BBB"] {
+      color: var(--text); border-color: var(--line); background: var(--surface);
+    }
+    .grade[data-grade="BB"], .grade[data-grade="B"] {
+      color: var(--accent-2);
+      border-color: color-mix(in srgb, var(--accent-2) 50%, transparent);
+    }
+    .grade[data-grade="C"]  { color: #f87171; border-color: rgba(248,113,113,.5); }
+    .grade[data-grade="WD"], .grade[data-grade="NR"] {
+      color: var(--text-faint); border-color: var(--line);
+    }
+
+    .coverage-caption { margin-top: 1.1rem; text-align: center;
+                        font-size: .8rem; color: var(--text-faint); }
+
+    /* The scale ladder reuses .faq, so the pill just needs to sit inline. */
+    .faq-item h3 .grade { margin-right: .7rem; vertical-align: middle; }
+
+    /* Under 780px the table stops being a table. The header row becomes a strip of
+       sort chips so sorting survives on a phone, and each row becomes a compact card:
+       rank, title and grade on one line, the verdict under it. Labelling all seven
+       fields made a card seven lines tall, which is 34 screens of scrolling. */
+    @media (max-width: 780px) {
+      .coverage, .coverage tbody, .coverage tr, .coverage td { display: block; }
+      .coverage thead tr { display: flex; flex-wrap: wrap; gap: .4rem; }
+      .coverage thead th {
+        border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem;
+      }
+      .coverage thead th.h-note { display: none; }
+
+      .coverage tbody tr {
+        display: grid; align-items: center;
+        grid-template-columns: 2.3rem 1fr auto;
+        grid-template-areas:
+          "rank title grade"
+          "rank year  grade"
+          "note note  note"
+          "rw   rw    qt";
+        column-gap: .6rem;
+        margin-top: .9rem; padding: .85rem 1rem; background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--radius-sm);
+      }
+      .coverage tbody td { border: 0; padding: 0; }
+      .coverage tbody .c-rank {
+        grid-area: rank; width: auto; align-self: center;
+        font-size: 1.5rem; line-height: 1;
+      }
+      .coverage tbody .c-title    { grid-area: title; }
+      .coverage tbody .c-year     { grid-area: year; font-size: .78rem; }
+      .coverage tbody .c-grade    { grid-area: grade; align-self: center; }
+      .coverage tbody .c-note     { grid-area: note; margin-top: .6rem; }
+      .coverage tbody .c-rewatch  { grid-area: rw; }
+      .coverage tbody .c-quotable { grid-area: qt; text-align: right; }
+
+      /* Only the two scores need naming — the rest are self-evident in position. */
+      .coverage tbody .c-rewatch::before,
+      .coverage tbody .c-quotable::before {
+        content: attr(data-label) ' · '; font-family: var(--font-display);
+        font-size: .66rem; letter-spacing: .13em; text-transform: uppercase;
+        color: var(--text-faint);
+      }
+      .coverage tbody .c-rewatch, .coverage tbody .c-quotable { font-size: .78rem; }
+      /* One full-width rule under the verdict, rather than a border on each score —
+         separate borders leave a gap at the column gutter. */
+      .coverage tbody .c-note {
+        padding-bottom: .6rem; margin-bottom: .55rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .film-flag { margin-left: 0; margin-top: .3rem; }
+    }
+
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-701KZR6WCN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-701KZR6WCN');
+  </script>
+</head>
+<body data-brand="movies">
+
+  <header class="header">
+    <nav class="nav">
+      <a class="nav-brand" href="https://www.fourschmucks.com">
+        <img class="logo" src="/logos/four_schmucks_curling.png" alt="" width="120" height="120">
+        <span class="wordmark">Four Schmucks<small>Film Ratings</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#coverage">Coverage</a></li>
+        <li><a href="#scale">The Scale</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#actions">Actions</a></li>
+        <li><a href="#committee">Committee</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Cinematic Credit Ratings · Coverage Initiated 2026</div>
+      <h1>Film Ratings</h1>
+      <p class="lede">
+        An independent agency issuing letter grades on motion pictures, selected
+        for coverage on the sole basis that somebody here has watched them.
+        Grades are drawn from a published scale, reviewed by nobody, and are
+        not subject to appeal.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="#coverage">Read the Coverage</a>
+        <a class="btn btn-ghost" href="#scale">The Scale</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ── Coverage table (bespoke) ─────────────────────────────────────── -->
+    <section class="section" id="coverage">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Coverage Universe</p>
+          <h2>The book, ranked</h2>
+          <p>
+            Every title the agency rates, in order of conviction. The letter grade is
+            derived from the analyst's original one-line verdict, which is reproduced
+            verbatim beside it — paraphrasing a rating into something more impressive
+            is the exact practice this agency was founded to avoid.
+          </p>
+        </div>
+
+        <div class="grid cols-4" data-film-stats></div>
+
+        <div class="dist-wrap reveal">
+          <p class="dist-label">Grade distribution</p>
+          <div data-film-distribution></div>
+        </div>
+
+        <div data-film-filters></div>
+        <div class="reveal" data-film-table></div>
+
+        <noscript>
+          <p class="fine-print" style="text-align:center">
+            The coverage table renders from the ratings registry at
+            <code>/assets/films.js</code> and requires JavaScript. The agency
+            regards this as a disclosure rather than a defect.
+          </p>
+        </noscript>
+
+        <p class="fine-print" style="text-align:center">
+          Position 100 is not a ranking. It is a quarantine, and it holds one film.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── The scale ────────────────────────────────────────────────────── -->
+    <section class="section tinted" id="scale">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Methodology</p>
+          <h2>Nine grades, six adjectives</h2>
+          <p>
+            The scale was written after the ratings were, which is the wrong order and
+            the honest one. Each grade maps to exactly one phrase the analyst actually
+            used, and no grade exists that nothing has ever been assigned.
+          </p>
+        </div>
+
+        <div class="faq reveal">
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="AAA">AAA</span>"loved it"</h3>
+            <p>The highest grade the agency issues. Reserved for films the analyst has raised in conversation without being asked about them. Two titles hold it and neither is up for review.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="AA">AA</span>"very good"</h3>
+            <p>Structurally sound, no material weaknesses identified. This is where the top of the book actually lives — AAA is rare because enthusiasm is, not because the films below it are worse than they look.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="A">A</span>"fun watch"</h3>
+            <p>Delivers precisely what it advertises and asks nothing of the holder. Where the analyst appended a duration complaint, the duration is disclosed as a risk factor and the grade is unaffected.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="BBB">BBB</span>"good"</h3>
+            <p>The investment-grade floor and by a wide margin the largest band in the book. It is not a polite word for disappointing. It is simply where most films that get made end up landing.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="BB">BB</span>"meh"</h3>
+            <p>The first speculative tier. Watched, survived, unlikely to be revisited, occasionally famous. The agency has published a BB against consensus more than once and intends to keep doing it.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="B">B</span>"not for me" · "let down" · "predictable"</h3>
+            <p>Three separate routes to one grade. The notes are preserved unmerged because the reasons genuinely differ — a film that failed you is not the same instrument as a film that bored you in advance — while the outcome does not.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="C">C</span>"boring"</h3>
+            <p>The lowest grade the agency has ever issued, currently held by a single title. That title also scores high on quotability, which the committee considers an aggravating factor rather than a mitigating one.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="WD">WD</span>Coverage withdrawn</h3>
+            <p>The film was not finished. No grade can be issued on a partial viewing, so the title is filed at position 100 and retained on the books indefinitely as a matter of record.</p>
+          </div>
+          <div class="faq-item">
+            <h3><span class="grade" data-grade="NR">NR</span>Not rated</h3>
+            <p>Watched, ranked, verdict never filed. Coverage remains open and the rank stands, because the analyst is confident about where it goes and cannot presently remember why.</p>
+          </div>
+        </div>
+
+        <p class="fine-print" style="text-align:center">
+          The scale has nine grades and the analyst has six adjectives. This was reconciled in favour of the analyst.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Method ───────────────────────────────────────────────────────── -->
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Process</p>
+          <h2>How a title enters the book</h2>
+        </div>
+
+        <div class="grid cols-4">
+          <div class="step reveal">
+            <div class="num">1</div>
+            <h3>Watch</h3>
+            <p>Once. The agency does not conduct site visits and will not rewatch a film in order to be fairer to it than it was the first time.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">2</div>
+            <h3>File</h3>
+            <p>The verdict is recorded within a day, in the analyst's own words, before the consensus arrives and quietly edits them into something more defensible.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">3</div>
+            <h3>Rank</h3>
+            <p>Every title is placed against every other title in the book. This is the only slow step, and every argument this agency has ever had has happened inside it.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">4</div>
+            <h3>Publish</h3>
+            <p>Ranks move when something new is inserted above them. Grades move when the analyst is wrong, which is a different and much rarer event than you being annoyed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Ratings actions ──────────────────────────────────────────────── -->
+    <section class="section tinted" id="actions">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Ratings Actions</p>
+          <h2>Notable calls, published in full</h2>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card reveal">
+            <span class="tag">Affirmation</span>
+            <h3>Good Will Hunting holds AAA at position one</h3>
+            <p>Top of the book, highest rewatch liquidity, and a quotability score of nil. The committee notes that the most-loved film in coverage has left the analyst with nothing to say about it out loud.</p>
+            <div class="results"><strong>Action:</strong> AAA affirmed. Outlook stable. No line remembered.</div>
+          </div>
+
+          <div class="card reveal">
+            <span class="tag alt">Split rating</span>
+            <h3>Glengarry Glen Ross returns the book's only partial quotability</h3>
+            <p>Every other title in coverage scores high or nil. This one came back as "a few," the sole fractional score on file, on a film substantially composed of famous lines.</p>
+            <div class="results"><strong>Action:</strong> AA affirmed. Quotability logged as moderate; the analyst declined to specify which few.</div>
+          </div>
+
+          <div class="card reveal">
+            <span class="tag">Grade held</span>
+            <h3>Uncut Gems rated on merit, not on comfort</h3>
+            <p>Filed as "good, stressful," with rewatch liquidity of none. The agency does not apply a discount for distress, and does not raise a grade for a film being easy to sit through either.</p>
+            <div class="results"><strong>Action:</strong> BBB affirmed. Stress disclosed, not priced.</div>
+          </div>
+
+          <div class="card reveal">
+            <span class="tag alt">Withdrawn</span>
+            <h3>Coverage suspended on A Serious Man</h3>
+            <p>The analyst could not get into it and stopped. There is no grade to issue on a film that was not finished, and no year of issue on file, so it sits at 100 with both fields empty.</p>
+            <div class="results"><strong>Action:</strong> Coverage withdrawn. Retained on the books. Rewatch liquidity: nope.</div>
+          </div>
+        </div>
+
+        <p class="fine-print" style="text-align:center">
+          Every action above is derived from the same registry that renders the table. There is no second set of books.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Committee ────────────────────────────────────────────────────── -->
+    <section class="section raised" id="committee">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">The Committee</p>
+          <h2>Four people, one vote, no minutes</h2>
+        </div>
+
+        <div class="grid cols-4">
+          <div class="card person reveal">
+            <div class="avatar">🎞</div>
+            <h3>Dov Marchetti</h3>
+            <div class="role">Chief Ratings Officer</div>
+            <p>Has seen everything in the book exactly once and considers a second viewing a conflict of interest. Owns the scale. Has never moved a grade after publication.</p>
+          </div>
+          <div class="card person reveal">
+            <div class="avatar">🔁</div>
+            <h3>Priya Raghunathan</h3>
+            <div class="role">Head of Rewatch Liquidity</div>
+            <p>Models whether a film gets watched again if it simply happens to be on. Her "passive" tier is the most contested line on the scale and the one she will defend longest.</p>
+          </div>
+          <div class="card person reveal">
+            <div class="avatar">💬</div>
+            <h3>Callum Ferreira</h3>
+            <div class="role">Quotability Desk</div>
+            <p>Maintains the line-retention index. Insists that quotability and quality are independent measures, and has an entire whiteboard on Predator to prove it.</p>
+          </div>
+          <div class="card person reveal">
+            <div class="avatar">📽</div>
+            <h3>Hannah Wolde</h3>
+            <div class="role">Chair, Coverage Committee</div>
+            <p>Decides which films enter the universe at all. Has never published the selection methodology and has made it clear that she is not going to.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ──────────────────────────────────────────────────────────── -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">FAQ</p>
+          <h2>Questions the desk receives daily</h2>
+        </div>
+
+        <div class="faq reveal">
+          <div class="faq-item">
+            <h3>Why isn't the greatest film ever made in here?</h3>
+            <p>Because nobody here has watched it. The agency rates its coverage universe and nothing else. An absence is not a downgrade; it is a scheduling outcome, and the book grows every time one is corrected.</p>
+          </div>
+          <div class="faq-item">
+            <h3>The Breakfast Club is last and also quotable. Which is it?</h3>
+            <p>Both. They are separate measures. A film can leave nothing behind except its dialogue, and the agency publishes that finding rather than resolving it into something tidier.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Network is a masterpiece. You have it at meh.</h3>
+            <p>We are aware of the consensus. Publishing against it is the entire function of an independent rating; agreeing with it would be a press release.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I appeal a grade?</h3>
+            <p>Yes. Appeals are logged in full, acknowledged in writing, and have never once changed a grade. The log is the product.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What does "if it's on" mean as a rating?</h3>
+            <p>That the analyst will not seek the film out, will not turn it off, and will watch it from whatever point they found it. It is the most accurate category on the scale and the hardest one to explain to an auditor.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is this really just one person's opinion?</h3>
+            <p>Yes. So is every rating anyone has ever issued about anything. Ours is simply shorter and considerably cheaper to obtain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact ──────────────────────────────────────────────────────── -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Contact</p>
+          <h2>Submit a title for coverage</h2>
+          <p>Coverage requests are read. Most are declined on the grounds that nobody has got round to watching them yet, which is also the only route to acceptance.</p>
+        </div>
+
+        <div class="contact-panel reveal">
+          <div class="contact-cols">
+            <div>
+              <h3>Coverage</h3>
+              <p>
+                <strong>New titles:</strong> rolling intake<br>
+                <strong>Time to rating:</strong> one viewing<br>
+                <strong>Re-rating:</strong> not offered
+              </p>
+            </div>
+            <div>
+              <h3>Offices</h3>
+              <p>1234 Innovation Drive, Screening Level<br>Schmucks Plaza, San Francisco<br>The projector is a television.</p>
+            </div>
+            <div>
+              <h3>Enquiries</h3>
+              <p>
+                <strong>Email:</strong> ratings@fourschmucks.com<br>
+                <strong>Appeals:</strong> appeals@fourschmucks.com
+              </p>
+            </div>
+          </div>
+          <a class="btn" href="mailto:ratings@fourschmucks.com">Request Coverage</a>
+          <p class="disclaimer">
+            Four Schmucks Film Ratings is a satirical brand and does not exist. It is not a
+            ratings agency, a credit rating agency, a critic, or a registered anything, and
+            nothing on this page is investment advice or a rating of any security. The analysts,
+            the committee and the offices are fictional. The films are real, the opinions are
+            real, and they are one person's — which is the joke, and also the disclosure.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="brand-strip" data-brand-strip></section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="slogan">"One Analyst. One Scale. No Appeals."</p>
+      <p>&copy; 2026 Four Schmucks Film Ratings · <a href="https://www.fourschmucks.com">← Back to Four Schmucks</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/brands.js"></script>
+  <script src="/assets/films.js"></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

@@ -54,7 +54,8 @@ The prompts below are kept for regenerating or restyling individual images.
 # 1. Hero images
 
 **Filenames:** `hero-index`, `hero-lifestyle`, `hero-plumbing`, `hero-brewing`,
-`hero-consulting`, `hero-stonks`, `hero-mirage`, `hero-launder`, `hero-rickroll`
+`hero-consulting`, `hero-stonks`, `hero-mirage`, `hero-launder`, `hero-movies`,
+`hero-rickroll`
 
 **Shared style suffix — append to every hero prompt:**
 
@@ -91,7 +92,12 @@ The prompts below are kept for regenerating or restyling individual images.
    smooth, faintly scratched, decades old. Institutional, discreet, slightly forbidding.
    *(Deliberately blank: image models cannot be trusted to letter "FRAUD & LAUNDER" correctly,
    and a misspelt plate is worse than no plate.)*
-9. **`hero-rickroll`** *(magenta / gold)* — A single vintage cassette tape on a black
+9. **`hero-movies`** *(teal / orange)* — A single 35mm film reel resting on a dark projection-room
+   bench beside a shuttered projector lens, a shaft of teal light cutting across the frame from the
+   left and a warm orange bounce off the reel housing. Dust in the beam. No screen visible, no
+   printed labels on the reel. Institutional rather than nostalgic — this is where a film gets
+   judged, not screened.
+10. **`hero-rickroll`** *(magenta / gold)* — A single vintage cassette tape on a black
    reflective surface, magenta and gold light, tape spooling out of the shell into shadow.
    *(This page uses a pure gradient stage; to use the image, add
    `--hero-img: url('/images/hero-rickroll.webp');` to its `:root` and layer it into `.stage`.)*

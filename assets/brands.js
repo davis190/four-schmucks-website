@@ -95,6 +95,16 @@ window.SCHMUCK_BRANDS = [
     icon: '⚖️'
   },
   {
+    key: 'movies',
+    name: 'Four Schmucks Film Ratings',
+    short: 'Film Ratings',
+    sub: 'movies',
+    file: 'movies.html',
+    tagline: 'Credit ratings for motion pictures. Coverage universe: whatever we watched.',
+    accent: '#14b8a6',
+    icon: '🎞'
+  },
+  {
     key: 'rickroll',
     name: 'Four Schmucks Sponsorship',
     short: 'Sponsorship',

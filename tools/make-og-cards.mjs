@@ -55,12 +55,14 @@ const TYPE = {
   stonks:     { family: 'JetBrains Mono',       spec: 'JetBrains+Mono:wght@500;700' },
   mirage:     { family: 'Space Grotesk',        spec: 'Space+Grotesk:wght@500;700' },
   launder:    { family: 'Libre Baskerville',    spec: 'Libre+Baskerville:wght@400;700' },
+  movies:     { family: 'Oswald',               spec: 'Oswald:wght@300;500;600' },
   rickroll:   { family: 'Space Grotesk',        spec: 'Space+Grotesk:wght@500;700' }
 };
 
 const SECONDARY = {
   index: '#22d3ee', lifestyle: '#e8b4b8', plumbing: '#f97316', brewing: '#fcd34d',
   consulting: '#cbd5e1', stonks: '#fbbf24', mirage: '#22d3ee', launder: '#d6b16a',
+  movies: '#fb923c',
   rickroll: '#ffd700'
 };
 
@@ -70,7 +72,7 @@ const cards = [
     key: 'index',
     name: 'Four Schmucks',
     eyebrow: 'Diversified Global Holdings',
-    tagline: 'Eight subsidiaries. One holding company. One logo.',
+    tagline: 'Nine subsidiaries. One holding company. One logo.',
     sub: 'www',
     accent: '#6366f1'
   },

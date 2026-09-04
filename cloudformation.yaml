@@ -105,7 +105,9 @@ Resources:
                 'rickroll': 'rickroll.html',
                 'mirage': 'mirage.html',
                 'launder': 'launder.html',
-                'fraud': 'launder.html'
+                'fraud': 'launder.html',
+                'movies': 'movies.html',
+                'film': 'movies.html'
               };
               
               // If it's a subdomain and we have a mapping, serve the appropriate file
@@ -176,6 +178,8 @@ Resources:
           - !Sub "mirage.${DomainName}"
           - !Sub "launder.${DomainName}"
           - !Sub "fraud.${DomainName}"
+          - !Sub "movies.${DomainName}"
+          - !Sub "film.${DomainName}"
         Origins:
           - Id: S3Origin
             DomainName: !GetAtt WebsiteBucket.RegionalDomainName

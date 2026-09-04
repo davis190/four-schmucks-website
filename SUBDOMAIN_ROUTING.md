@@ -25,7 +25,9 @@ const subdomainMap = {
   'rickroll': 'rickroll.html',
   'mirage': 'mirage.html',
   'launder': 'launder.html',
-  'fraud': 'launder.html'      // Alternative domain for Fraud & Launder
+  'fraud': 'launder.html',     // Alternative domain for Fraud & Launder
+  'movies': 'movies.html',
+  'film': 'movies.html'        // Alternative domain for Film Ratings
 };
 ```
 
@@ -51,6 +53,8 @@ https://rickroll.fourschmucks.com  → rickroll.html
 https://mirage.fourschmucks.com    → mirage.html
 https://launder.fourschmucks.com   → launder.html
 https://fraud.fourschmucks.com     → launder.html (alternative)
+https://movies.fourschmucks.com    → movies.html
+https://film.fourschmucks.com      → movies.html (alternative)
 ```
 
 ## 🚀 Deployment Process
@@ -125,7 +129,7 @@ CloudFront serves `DefaultRootObject` (`index.html`).
 Diagnose it from outside in one command — compare a known-good subdomain against the new one:
 
 ```bash
-for h in mirage launder; do
+for h in mirage launder movies; do
   printf "%-9s " "$h"; curl -s "https://$h.fourschmucks.com/" | grep -o '<title>[^<]*'
 done
 ```

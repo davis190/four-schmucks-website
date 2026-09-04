@@ -118,7 +118,7 @@
       a.className = 'card brand-card reveal';
       a.href = brandHref(brand);
       // Re-theme the card to the brand it links to, so the homepage previews
-      // all eight identities at once.
+      // all nine identities at once.
       a.style.setProperty('--accent', brand.accent);
       a.style.setProperty('--glow', brand.accent + '59');
       a.style.setProperty('--surface-tint', brand.accent + '14');

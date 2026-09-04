@@ -30,6 +30,7 @@ The subdomain → file mapping (defined identically in the Lambda function code,
 | `rickroll` | `rickroll.html` |
 | `mirage` | `mirage.html` |
 | `launder` / `fraud` | `launder.html` |
+| `movies` / `film` | `movies.html` |
 
 When adding a new brand/subdomain page, you must update in lockstep:
 1. The new `.html` file at the repo root.
@@ -50,6 +51,7 @@ The site shares a single dark design system. **Do not add a build step, a framew
 assets/site.css     the whole design system — layout, chrome, components, motion
 assets/site.js      mobile nav toggle, scroll reveal, registry-driven rendering
 assets/brands.js    the service-line registry (single source of truth)
+assets/films.js     the film-ratings registry + its table renderer (movies.html only)
 images/             deployed assets: hero-*.webp, product *.webp, card-*.jpg
 images/src/         heavy generated originals — NOT deployed, gitignored from sync
 tools/              asset generators — NOT deployed
@@ -96,7 +98,7 @@ Every page links `/assets/site.css`, then overrides these variables in its own `
 
 Shared components: `.header`/`.nav`/`.nav-toggle`, `.hero` + `.eyebrow` + `.lede`, `.btn`/`.btn-ghost`, `.wrap`, `.section` (+ `.tinted`/`.raised`), `.section-head` + `.kicker`, `.grid` (+ `.cols-2`/`.cols-4`), `.card` (+ `.person`), `.tile`, `.stat`, `.tag` (+ `.alt`), `.step`, `.quote`, `.avatar`, `.results`, `.fine-print`, `.disclaimer`, `.faq`, `.contact-panel`, `.brand-strip`, `.footer`, `.reveal`.
 
-Beyond the theme variables, each page defines **one bespoke section** in its inline `<style>` — that's what keeps the brands from feeling like recolours of each other (plumbing's Clog Severity Index, brewing's ABV/Regret chart, consulting's Synergy Matrix, stonks' ticker tape, lifestyle's Aspiration Index, mirage's dial, Fraud & Launder's intake ledger). Keep the CSS for it inline on that page.
+Beyond the theme variables, each page defines **one bespoke section** in its inline `<style>` — that's what keeps the brands from feeling like recolours of each other (plumbing's Clog Severity Index, brewing's ABV/Regret chart, consulting's Synergy Matrix, stonks' ticker tape, lifestyle's Aspiration Index, mirage's dial, Fraud & Launder's intake ledger, Film Ratings' sortable coverage table). Keep the CSS for it inline on that page.
 
 Hero images are optional: a missing `--hero-img` file simply doesn't paint, and the mesh gradient underneath carries the hero on its own.
 
