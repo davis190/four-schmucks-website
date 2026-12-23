@@ -76,7 +76,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: !Sub "fourschmucks-subdomain-routing-${AWS::StackName}"
-      Runtime: nodejs18.x
+      Runtime: nodejs26.x
       Handler: index.handler
       Role: !GetAtt LambdaExecutionRole.Arn
       Code:
